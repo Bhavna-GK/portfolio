@@ -115,12 +115,12 @@ export const projects = [
   {
     name: 'Travel Search & Booking Engine',
     domain: 'Travel',
-    status: 'In progress',
+    status: 'Code on GitHub',
     summary:
       'Flight and hotel search with Redis caching, plus a booking flow with idempotency keys and inventory locking to prevent double booking.',
     stack: ['Spring Boot', 'React', 'PostgreSQL', 'Redis', 'Resilience4j', 'Docker'],
     demo: '', // e.g. https://travel.bhavanagk.dev
-    code: '', // GitHub repo link
+    code: 'https://github.com/Bhavna-GK/travel-booking-engine', // GitHub repo link
   },
   {
     name: 'Retail Order & Inventory Platform',
