@@ -1,6 +1,6 @@
-import { profile, about, experience, projects, skills } from './data.js'
+import { profile, about, highlights, experience, projects, skills, certifications, education } from './data.js'
 
-const nav = ['About', 'Experience', 'Projects', 'Skills', 'Contact']
+const nav = ['About', 'Experience', 'Projects', 'Skills', 'Credentials', 'Contact']
 
 function Section({ id, title, children }) {
   return (
@@ -63,13 +63,21 @@ export default function App() {
           <div className="max-w-3xl space-y-4 text-lg leading-relaxed">
             {about.map((p, i) => <p key={i}>{p}</p>)}
           </div>
+          <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {highlights.map((h) => (
+              <div key={h.label} className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+                <div className="text-3xl font-bold text-teal-300">{h.value}</div>
+                <div className="mt-2 text-sm text-slate-400">{h.label}</div>
+              </div>
+            ))}
+          </div>
         </Section>
 
         <Section id="Experience" title="Experience">
           <ol className="relative space-y-10 border-l border-slate-800 pl-8">
             {experience.map((job) => (
               <li key={job.company} className="relative">
-                <span className="absolute -left-[37px] top-1.5 h-3 w-3 rounded-full border-2 border-teal-400 bg-slate-950" />
+                <span className="absolute -left-[38.5px] top-1.5 h-3 w-3 rounded-full border-2 border-teal-400 bg-slate-950" />
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-lg font-semibold text-white">
                     {job.role} <span className="text-teal-400">@ {job.company}</span>
@@ -120,6 +128,27 @@ export default function App() {
                 </div>
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Section id="Credentials" title="Certifications & Education">
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-3">
+              {certifications.map((c) => (
+                <div key={c.name} className="rounded-2xl border border-slate-800 p-5">
+                  <div className="font-semibold text-white">{c.name}</div>
+                  <div className="mt-1 text-sm text-slate-400">{c.issuer} · {c.year}</div>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-3">
+              {education.map((e) => (
+                <div key={e.degree} className="rounded-2xl border border-slate-800 p-5">
+                  <div className="font-semibold text-white">{e.degree}</div>
+                  <div className="mt-1 text-sm text-slate-400">{e.school} · {e.years}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </Section>
 
