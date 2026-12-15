@@ -5,9 +5,9 @@ const nav = ['About', 'Experience', 'Projects', 'Skills', 'Credentials', 'Contac
 function Section({ id, title, children }) {
   return (
     <section id={id.toLowerCase()} className="scroll-mt-20 py-20">
-      <h2 className="mb-10 flex items-center gap-3 text-2xl font-semibold text-white">
-        <span className="font-mono text-base text-teal-400">/</span>
+      <h2 className="mb-10 text-2xl font-semibold text-white">
         {title}
+        <span className="mt-3 block h-1 w-12 rounded-full bg-teal-400" />
       </h2>
       {children}
     </section>
